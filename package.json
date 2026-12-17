@@ -28,7 +28,6 @@
   "scripts": {
     "lint": "eslint ./",
     "fmt": "eslint ./ --fix",
-    "pub": "yarn publish --registry https://registry.npmjs.org && git push --follow-tags",
-    "pub:beta": "yarn publish --registry https://registry.npmjs.org --tag beta && git push --follow-tags"
+    "pub": "yarn version && git push --follow-tags"
   }
 }
