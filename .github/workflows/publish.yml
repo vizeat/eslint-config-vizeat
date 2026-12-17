@@ -1,0 +1,25 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  id-token: write # OIDC : npm trusted publishing, aucun token stocké
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Use Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+      # Une version avec suffixe (v13.1.0-beta.1) part sur le dist-tag beta.
+      - name: Publish
+        run: npm publish --tag ${{ contains(github.ref_name, '-') && 'beta' || 'latest' }}
